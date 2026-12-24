@@ -10,14 +10,14 @@
 
 ## Start in five minutes
 
-The commands below are POSIX shell: on Windows run them in Git Bash, and on macOS type `python3` where they say `python`.
+The commands below are POSIX shell: on Windows run them in Git Bash, and type `python` where they say `python3`.
 
 1. **See it work on a throwaway repository** (git 2.36 or later, Python 3.9 or later, nothing else):
 
    ```
    git clone https://github.com/RobBrautigam/ai-orchestrator.git
    cd ai-orchestrator
-   python scripts/selftest.py
+   python3 scripts/selftest.py
    ```
 
    Fifty-five checks run against a toy repository built in a temporary folder: a queue, a worktree, a landed briefing, the fold check naming it (and naming a session past its hard stop), the worktree rotation refusing the unsafe cases, the prompt check refusing a prompt with no definition of done, the fold lines read the way the fold reads them, the publish gate catching a planted private name, email and home path in the tree, and a listed name in a staged commit, a commit message and a pull request body. Your own git configuration is shut out and never touched. The folder is deleted at the end (`--keep` leaves it for you to look at). It takes about two minutes on Windows, where git starts slowly, and ends:
@@ -52,7 +52,7 @@ The commands below are POSIX shell: on Windows run them in Git Bash, and on macO
 
 4. **Tell it what you want, in one sentence.** It writes your words to a dated file, adds a queue row, creates the worktree, writes the dispatch prompt, and launches the session in the background, naming the model and effort in its reply.
 
-5. **Read the one line it sends when the session lands.** Answer the one question, if there is one, at the link it gives you. From the repository's main checkout, after a `git fetch`, `python scripts/fold-check.py` shows whether anything is waiting on the chair.
+5. **Read the one line it sends when the session lands.** Answer the one question, if there is one, at the link it gives you. From the repository's main checkout, after a `git fetch`, `python3 scripts/fold-check.py` shows whether anything is waiting on the chair.
 
 Your tool's exact commands are in [adapters/](adapters/). The rest of this page is the map.
 
@@ -195,7 +195,7 @@ Standard library Python, no dependencies, each proven by [`scripts/selftest.py`]
 `scripts/wall-check.py` scans every tracked file for a list of words that must not appear (names, clients, domains, table names) and for generic shapes (keys, emails, long hex tokens, absolute paths under a named user's home folder). The list lives outside the repository so the check itself leaks nothing; a placeholder list is in [`scripts/wall-list.example.txt`](scripts/wall-list.example.txt). A list line starting with `=` is matched literally, so a table name is caught without catching the same words in prose.
 
 ```
-python scripts/wall-check.py --list ~/wall-list.txt
+python3 scripts/wall-check.py --list ~/wall-list.txt
 ```
 
 Exit 0 is zero hits. This repository's own publish gate is that command at zero, with a planted file caught first so the zero means something.
@@ -203,7 +203,7 @@ Exit 0 is zero hits. This repository's own publish gate is that command at zero,
 The same check runs at the moment of action: `hooks/pre-commit` on what each commit stages, `hooks/commit-msg` on the message, both reading the list's path from `git config wallcheck.list`. A pull request body or a release note never passes through a git hook, so write it to a file and check it before posting:
 
 ```
-python scripts/wall-check.py --list ~/wall-list.txt --text-file pr-body.md
+python3 scripts/wall-check.py --list ~/wall-list.txt --text-file pr-body.md
 ```
 
 ---
@@ -236,7 +236,7 @@ What this repository adds that they do not set out to: the committed dispatch pr
 
 ## Where to get help
 
-Open an [issue](https://github.com/RobBrautigam/ai-orchestrator/issues) with what you ran, what you expected and what you saw; the selftest's output is the most useful thing to paste. Pull requests are welcome; run `python scripts/selftest.py` first.
+Open an [issue](https://github.com/RobBrautigam/ai-orchestrator/issues) with what you ran, what you expected and what you saw; the selftest's output is the most useful thing to paste. Pull requests are welcome; run `python3 scripts/selftest.py` first.
 
 ## License
 
